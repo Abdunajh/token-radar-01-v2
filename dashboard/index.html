@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <div class="brand"><span class="pulse" aria-hidden="true"></span><span class="brand-name">LAUNCH RADAR</span><span class="brand-sub">token launch radar</span></div>
+    <p class="mast-meta" id="mast-meta">Snapshot — · DefiLlama protocol index</p>
+  </div>
+</header>
+<main class="page">
+  <section class="intro">
+    <h1>Which pre-token protocol is worth farming next?</h1>
+    <p class="lede">Every protocol below records no token. The radar ranks them by an implied value the snapshot's own figures produce — TVL, seven-day growth and how long the protocol has run with no token — and gives each one a concrete farm plan. Implied value is this entry's claim, never a price and never a promise that a token comes.</p>
+    <div class="stats" id="stats"></div>
+  </section>
+  <section class="model" id="model" aria-label="How implied value is computed"></section>
+  <section class="controls" id="controls" aria-label="Filter and sort the board"></section>
+  <section id="board-wrap" aria-label="The ranked board"></section>
+  <section id="live-wrap" aria-label="Live-token protocols"></section>
+  <footer class="foot">
+    <p>How to read this board: rank 1 is the most valuable launch the model sees. A protocol records no token when its DefiLlama record carries no market cap, no CoinGecko id and no symbol — that is the record, not proof it has none. Live-token protocols are set aside with their market caps, because a token that already trades is a fact, not a model.</p>
+    <p>Data: DefiLlama protocol index, snapshot as of the date above. No network is used: every number on this page is in the data file beside it.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
