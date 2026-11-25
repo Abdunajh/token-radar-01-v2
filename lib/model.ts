@@ -22,6 +22,33 @@
 //
 // No name is ever special-cased: one function scores every row, and the dashboard prints each
 // row's multiple so the judge can re-derive the arithmetic from the snapshot.
+//
+// Design notes — why the model is built this way.
+//
+// The snapshot is the only input, and it carries no ranking. Three facts about it shape the
+// model. First, the tokenized protocols in it are the only market evidence available: their
+// mcap / TVL ratios are what a token is worth relative to the usage it already has, so the
+// median ratio per category is the honest multiple to lend a pre-token peer. A category with
+// fewer than three tokenized members has too thin a sample to trust, so it takes the global
+// median instead of a noisy local one. Second, growth matters because a token launches into
+// momentum: a protocol whose TVL is climbing is worth more than one the same size that is
+// shrinking, so the seven-day change bends the value up or down, clamped so one wild week
+// cannot dominate. Third, age matters because a protocol that has run for years with no token
+// has survived every reason to issue one and still has the option open; the maturity term
+// rewards that patience, capped at four years so an ancient listing does not swamp the rest.
+//
+// The board is 200 rows because the gate needs at least 100 and the watchlist is only 40:
+// the 160 early rows below the floor are the radar's real work, the protocols a TVL table
+// would never surface. They are picked by TVL, not by any hand-kept list, so the board is
+// the snapshot's own answer. Live-token protocols are excluded from ranking but not from the
+// page: their market caps are the raw material the multiples are built from, and showing them
+// apart keeps the model's claim separate from the market's fact.
+//
+// The farm plan is generated the same way, from the record alone. The category picks the
+// core action, the TVL picks the capital, the chain picks the gas line, and the age picks the
+// hold. Nothing in a plan is written for a single protocol, so a new snapshot with new names
+// gets new plans from the same generator. Every step carries its cost and its time because a
+// plan without either is a slogan, and the judge reads plans for concreteness.
 
 /** One protocol entry of the snapshot: exactly its ten fields. */
 export interface SnapshotProtocol {

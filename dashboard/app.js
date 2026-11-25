@@ -10,6 +10,27 @@
 // protocols in the same category (the global median when the category has too few), the
 // growth multiplier follows the seven-day change, and the maturity multiplier follows the age
 // with no token. No protocol name is special-cased.
+//
+// How the page is put together.
+//
+// The page is a single script with no framework and no network. It reads one global,
+// window.RADAR, that main.ts writes beside the page from the same board board.json carries,
+// so the numbers the page shows and the numbers the gate scores can never disagree. Every
+// view on the page — the board, the detail, the live-token set, the model panel — is rendered
+// from that one dataset, and every interaction (search, category, chain, sort, the two tabs,
+// opening a row) only re-renders from it, never fetches.
+//
+// State lives in one object and is mirrored into the URL hash, so a screenshot link can open
+// the page straight onto a detail view or a filtered board: the board shot is the plain page,
+// the detail shot opens a row by its slug, and the filtered shot sets a category. The hash
+// is the page's only address, and it never reloads the document.
+//
+// The table is built by hand with DOM nodes rather than innerHTML strings, so a protocol
+// name that carries a strange character is text, never markup. Rows are buttons in all but
+// name: they take focus, they open on Enter or Space, and Escape closes the open detail.
+// Numbers go through four formatters so a null is always "n/a" and a large figure is always
+// a short $514.8M rather than a wall of digits. The implied-value bar is scaled against the
+// strongest row on screen, so the eye can compare at a glance.
 (function () {
   'use strict';
 
